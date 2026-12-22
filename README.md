@@ -21,7 +21,14 @@ EAair uses nice!nano v2 for the left half, right half and headless receiver. The
 
 ## Scope and licensing
 
-Start with [config/west.yml](config/west.yml). It pins the public ZMK core and shared modules. The source supports keymap preprocessing; the full product build, private credentials and flashable images are excluded. Never mix radio profiles or commit a kit header.
+On x86-64 Linux or WSL2, follow [setup](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.md) for prerequisites. [The manifest](config/west.yml) pins ZMK and shared modules. Run from the repository root:
+
+```sh
+./scripts/build.sh --init-key
+./scripts/build.sh
+```
+
+Initialize once per new kit. Reuse its key for all three roles. Keep `build/images-*/{left,right,dongle}.uf2` and the key private. The build fetches Nordic ESB for Nordic ICs and [pinned EA3 Studio sources](scripts/ea3.rev) for the receiver.
 
 Original work uses [MIT](LICENSE). Retain the [ZMK notice](ZMK-LICENSE) and file headers.
 

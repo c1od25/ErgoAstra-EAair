@@ -21,7 +21,14 @@ EAair 左半区、右半区和无屏接收器都使用 nice!nano v2。半区使�
 
 ## 公开范围与许可
 
-从 [config/west.yml](config/west.yml) 开始。清单固定了公开 ZMK 核心和共享模块版本。公开源码支持键图预处理，未包含完整产品构建、私有凭据或可刷写镜像。请勿混用无线配置或提交套件头文件。
+在 x86-64 Linux 或 WSL2 上按[环境指南](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.zh-CN.md)准备工具。[清单](config/west.yml)固定了 ZMK 和共享模块版本。在仓库根目录运行：
+
+```sh
+./scripts/build.sh --init-key
+./scripts/build.sh
+```
+
+每套新设备只初始化一次，三端共用同一密钥。请勿公开 `build/images-*/{left,right,dongle}.uf2` 或密钥。构建时会拉取仅用于 Nordic 芯片的 Nordic ESB，并为接收器拉取[固定版本的 EA3 Studio 源码](scripts/ea3.rev)。
 
 原创内容采用 [MIT](LICENSE) 许可。请保留 [ZMK 声明](ZMK-LICENSE)与文件头。
 
