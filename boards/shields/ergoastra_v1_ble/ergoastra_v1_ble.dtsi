@@ -1,0 +1,11 @@
+/*
+ * ErgoAstra v1 BLE Split - Shared Devicetree Includes
+ *
+ * This file only aggregates shared includes. All hardware nodes
+ * (kscan, LEDs, battery, ext-power, encoder) are defined independently
+ * in each variant's .overlay file so left/right/dongle can differ.
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+#include "ergoastra_v1_ble-transform.dtsi"
+#include "ergoastra_v1_ble-layouts.dtsi"

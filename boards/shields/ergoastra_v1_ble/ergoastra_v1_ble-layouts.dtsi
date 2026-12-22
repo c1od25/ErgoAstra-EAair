@@ -1,0 +1,91 @@
+#include <physical_layouts.dtsi>
+
+/ {
+    physical_layout0: physical_layout0 {
+        compatible = "zmk,physical-layout";
+        display-name = "LAYOUT";
+
+        kscan = <&kscan0>;
+        transform = <&default_transform>;
+
+        keys  // 顺序必须与 matrix transform / keymap 一致：每行先左半区再右半区（ZMK Studio 按此索引对应键位）
+            = <&key_physical_attrs 100 100   50    0       0     0     0>
+            , <&key_physical_attrs 100 100  175    0       0     0     0>
+            , <&key_physical_attrs 100 100  275    0       0     0     0>
+            , <&key_physical_attrs 100 100  375    0       0     0     0>
+            , <&key_physical_attrs 100 100  475    0       0     0     0>
+            , <&key_physical_attrs 100 100  575    0       0     0     0>
+            , <&key_physical_attrs 100 100  675    0       0     0     0>
+            , <&key_physical_attrs 100 100 1175    0       0     0     0>
+            , <&key_physical_attrs 100 100 1275    0       0     0     0>
+            , <&key_physical_attrs 100 100 1375    0       0     0     0>
+            , <&key_physical_attrs 100 100 1475    0       0     0     0>
+            , <&key_physical_attrs 100 100 1575    0       0     0     0>
+            , <&key_physical_attrs 100 100 1675    0       0     0     0>
+            , <&key_physical_attrs 100 100 1800    0       0     0     0>
+            , <&key_physical_attrs 150 100    0  100       0     0     0>
+            , <&key_physical_attrs 100 100  175  100       0     0     0>
+            , <&key_physical_attrs 100 100  275  100       0     0     0>
+            , <&key_physical_attrs 100 100  375  100       0     0     0>
+            , <&key_physical_attrs 100 100  475  100       0     0     0>
+            , <&key_physical_attrs 100 100  575  100       0     0     0>
+            , <&key_physical_attrs 100 100  675  100       0     0     0>
+            , <&key_physical_attrs 100 100 1175  100       0     0     0>
+            , <&key_physical_attrs 100 100 1275  100       0     0     0>
+            , <&key_physical_attrs 100 100 1375  100       0     0     0>
+            , <&key_physical_attrs 100 100 1475  100       0     0     0>
+            , <&key_physical_attrs 100 100 1575  100       0     0     0>
+            , <&key_physical_attrs 100 100 1675  100       0     0     0>
+            , <&key_physical_attrs 150 100 1800  100       0     0     0>
+            , <&key_physical_attrs 175 100    0  200       0     0     0>
+            , <&key_physical_attrs 100 100  175  200       0     0     0>
+            , <&key_physical_attrs 100 100  275  200       0     0     0>
+            , <&key_physical_attrs 100 100  375  200       0     0     0>
+            , <&key_physical_attrs 100 100  475  200       0     0     0>
+            , <&key_physical_attrs 100 100  575  200       0     0     0>
+            , <&key_physical_attrs 100 100  675  200       0     0     0>
+            , <&key_physical_attrs 100 100 1175  200       0     0     0>
+            , <&key_physical_attrs 100 100 1275  200       0     0     0>
+            , <&key_physical_attrs 100 100 1375  200       0     0     0>
+            , <&key_physical_attrs 100 100 1475  200       0     0     0>
+            , <&key_physical_attrs 100 100 1575  200       0     0     0>
+            , <&key_physical_attrs 100 100 1675  200       0     0     0>
+            , <&key_physical_attrs 175 100 1775  200       0     0     0>
+            , <&key_physical_attrs 175 100    0  300       0     0     0>
+            , <&key_physical_attrs 100 100  175  300       0     0     0>
+            , <&key_physical_attrs 100 100  275  300       0     0     0>
+            , <&key_physical_attrs 100 100  375  300       0     0     0>
+            , <&key_physical_attrs 100 100  475  300       0     0     0>
+            , <&key_physical_attrs 100 100  575  300       0     0     0>
+            , <&key_physical_attrs 100 100  725  300    3700   675   388>
+            , <&key_physical_attrs 100 100  825  300    3700   675   388>
+            , <&key_physical_attrs 100 100 1025  300 (-3700)  1275   388>
+            , <&key_physical_attrs 100 100 1125  300 (-3700)  1275   388>
+            , <&key_physical_attrs 100 100 1275  300       0     0     0>
+            , <&key_physical_attrs 100 100 1375  300       0     0     0>
+            , <&key_physical_attrs 100 100 1475  300       0     0     0>
+            , <&key_physical_attrs 100 100 1575  300       0     0     0>
+            , <&key_physical_attrs 100 100 1675  300       0     0     0>
+            , <&key_physical_attrs 175 100 1775  300       0     0     0>
+            , <&key_physical_attrs 150 100    0  400       0     0     0>
+            , <&key_physical_attrs 125 100  250  400       0     0     0>
+            , <&key_physical_attrs 100 100  375  400       0     0     0>
+            , <&key_physical_attrs 125 100  475  400       0     0     0>
+            , <&key_physical_attrs 100 100  725  400    3700   675   388>
+            , <&key_physical_attrs 100 100  825  400    3700   675   388>
+            , <&key_physical_attrs 100 100  925  400    3700   675   388>
+            , <&key_physical_attrs 100 100  925  400 (-3700)  1275   388>
+            , <&key_physical_attrs 100 100 1025  400 (-3700)  1275   388>
+            , <&key_physical_attrs 100 100 1125  400 (-3700)  1275   388>
+            , <&key_physical_attrs 125 100 1350  400       0     0     0>
+            , <&key_physical_attrs 100 100 1475  400       0     0     0>
+            , <&key_physical_attrs 125 100 1575  400       0     0     0>
+            , <&key_physical_attrs 150 100 1800  400       0     0     0>
+            , <&key_physical_attrs 100 100  800  700       0     0     0>  // 五向开关 上
+            , <&key_physical_attrs 100 100  800  900       0     0     0>  // 五向开关 下
+            , <&key_physical_attrs 100 100  700  800       0     0     0>  // 五向开关 左
+            , <&key_physical_attrs 100 100  900  800       0     0     0>  // 五向开关 右
+            , <&key_physical_attrs 100 100  800  800       0     0     0>  // 五向开关 按下
+            ;
+    };
+};

@@ -1,0 +1,30 @@
+// EAair: native ESB receiver, USB HID and Studio.
+
+#include "ergoastra_v1_ble.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &physical_layout0;
+    };
+
+    // physical_layout0（含 keys）来自 ergoastra_v1_ble-layouts.dtsi；
+    // 其 kscan 引用本节点的 mock（dongle 无真实矩阵，只收外设位置事件）。
+    kscan0: mock_kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+
+    dongle_encoder: dongle_encoder {
+        compatible = "alps,ec11";
+        status = "disabled";
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&dongle_encoder>;
+        triggers-per-rotation = <20>;
+    };
+};

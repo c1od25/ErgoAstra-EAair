@@ -1,0 +1,17 @@
+# ErgoAstra LED Modules - Kconfig
+
+config ERGOASTRA_BLE_LED
+    bool "ErgoAstra BLE connection status LED"
+    default y
+    depends on DT_HAS_ZMK_ERGOASTRA_BLE_LED_ENABLED
+    help
+      When enabled, the status LED stays on while a BLE connection is active
+      and turns off when disconnected.
+
+config ERGOASTRA_BATTERY_LED
+    bool "ErgoAstra battery level indicator LED"
+    default y
+    depends on DT_HAS_ZMK_ERGOASTRA_BATTERY_LED_ENABLED
+    help
+      Battery LED: steady on when SOC >= 20%, blinks when below 20%,
+      off while the half is asleep.

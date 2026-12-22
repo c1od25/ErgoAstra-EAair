@@ -1,0 +1,6 @@
+build:
+  settings:
+    board_root: .
+    dts_root: config/ergoastra-led
+  cmake: config/ergoastra-led
+  kconfig: config/ergoastra-led/Kconfig

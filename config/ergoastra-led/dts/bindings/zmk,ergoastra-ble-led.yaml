@@ -1,0 +1,14 @@
+# Copyright (c) 2025 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: ErgoAstra BLE connection status LED
+
+compatible: "zmk,ergoastra-ble-led"
+
+properties:
+  led:
+    type: phandle
+    required: true
+    description: |
+      Reference to the gpio-leds child node that should indicate
+      BLE connection status. LED on = connected, off = disconnected.

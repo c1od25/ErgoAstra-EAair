@@ -1,0 +1,14 @@
+file_format: "1"
+id: ergoastra_v1_ble
+name: EAair
+type: shield
+url: https://github.com/c1od25/ErgoAstra-EAair
+features:
+  - keys
+  - studio
+siblings:
+  - ergoastra_v1_ble_left
+  - ergoastra_v1_ble_right
+  - ergoastra_v1_ble_dongle
+requires:
+  - pro_micro

@@ -1,0 +1,105 @@
+/*
+ * ErgoAstra v1 BLE - Left Half Overlay
+ *
+ * Complete independent devicetree for the left peripheral.
+ */
+
+#include "ergoastra_v1_ble.dtsi"
+#include "half.dtsi"
+#include <dt-bindings/zmk/ext_power.h>
+
+/ {
+    // BLE central receives the right EC11 through the split service.
+    remote_encoder: remote_encoder {
+        compatible = "alps,ec11";
+        status = "disabled";
+    };
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&remote_encoder>;
+        triggers-per-rotation = <20>;
+    };
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &physical_layout0;
+    };
+
+    vbatt: vbatt {
+        compatible = "zmk,battery-nrf-vddh";
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        battery_led: battery_led {
+            gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
+            label = "ErgoAstra BLE Left Battery LED";
+        };
+    };
+
+    battery_led_device: battery_led_device {
+        compatible = "zmk,ergoastra-battery-led";
+        led = <&battery_led>;
+    };
+
+    EXT_POWER: EXT_POWER {
+        compatible = "zmk,ext-power-generic";
+        status = "okay";
+        init-delay-ms = <50>;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-composite";
+        wakeup-source;
+        rows = <6>;
+        columns = <16>;
+
+        matrix {
+            kscan = <&kscan_matrix>;
+            row-offset = <0>;
+            col-offset = <0>;
+        };
+
+        direct {
+            kscan = <&kscan_direct>;
+            row-offset = <5>;
+            col-offset = <0>;
+        };
+    };
+
+    kscan_matrix: kscan_matrix {
+        compatible = "zmk,kscan-gpio-matrix";
+        wakeup-source;
+
+        diode-direction = "col2row";
+        row-gpios
+            = <&gpio0 24  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 0  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 11  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 04  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 06  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+        col-gpios
+            = <&pro_micro 21 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 20 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 19 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 18 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 15 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 14 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 16 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 10 GPIO_ACTIVE_HIGH>
+            ;
+    };
+
+    kscan_direct: kscan_direct {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+
+        input-gpios
+            = <&gpio0 17  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // 上 → position 72
+            , <&gpio0 22  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // 下 → position 73
+            , <&gpio1 2  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // 左 → position 74
+            , <&gpio1 7  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // 右 → position 75
+            , <&gpio0 20  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // 按下 → position 76
+            ;
+    };
+};

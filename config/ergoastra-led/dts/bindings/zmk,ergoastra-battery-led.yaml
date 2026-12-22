@@ -1,0 +1,11 @@
+# Copyright (c) 2025 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: ErgoAstra battery level indicator LED (GPIO on/off)
+
+compatible: "zmk,ergoastra-battery-led"
+
+properties:
+  led:
+    type: phandle
+    required: true

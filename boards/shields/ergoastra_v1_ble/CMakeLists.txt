@@ -1,0 +1,2 @@
+target_sources_ifdef(CONFIG_ZMK_TRIMODE_STANDALONE_HALF app PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/recovery.c)

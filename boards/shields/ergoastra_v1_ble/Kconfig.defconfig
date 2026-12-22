@@ -1,0 +1,37 @@
+if SHIELD_ERGOASTRA_V1_BLE_DONGLE
+    config ZMK_KEYBOARD_NAME
+        default "ErgoAstra"
+
+    config ZMK_USB
+        default y
+
+    config ZMK_SPLIT_ROLE_CENTRAL
+        default y
+
+endif
+
+if SHIELD_ERGOASTRA_V1_BLE_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "ErgoAstra"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default n
+
+endif
+
+if SHIELD_ERGOASTRA_V1_BLE_RIGHT
+config ZMK_KEYBOARD_NAME
+    default "ErgoAstra"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default n
+
+endif
+
+if SHIELD_ERGOASTRA_V1_BLE_LEFT || SHIELD_ERGOASTRA_V1_BLE_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif
