@@ -11,7 +11,7 @@
 
 EAair uses nice!nano v2 for the left half, right half and headless receiver. The halves use the nRF52840 onboard radio.
 
-**PCB design files:** The editable PCB source files for EAair are not yet public. We will publish them once the design is complete.
+**PCB designs and 3D enclosure models:** The editable source files for EAair are not yet public. We will publish the files for each design once it is complete.
 
 ## Source map
 
