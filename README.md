@@ -11,6 +11,8 @@
 
 EAair uses nice!nano v2 for the left half, right half and headless receiver. The halves use the nRF52840 onboard radio.
 
+**PCB design files:** The editable PCB source files for EAair are not yet public. We will publish them once the design is complete.
+
 ## Source map
 
 - [Default keymap](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble.keymap), [matrix transform](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-transform.dtsi) and [physical layout](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-layouts.dtsi) define key positions.

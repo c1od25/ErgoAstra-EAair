@@ -11,6 +11,8 @@
 
 EAair 左半区、右半区和无屏接收器都使用 nice!nano v2。半区使用 nRF52840 的片上无线电。
 
+**PCB 设计文件：** EAair 的可编辑 PCB 设计源文件目前尚未公开，待设计完善后将予以公开。
+
 ## 源码导读
 
 - [默认键图](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble.keymap)、[矩阵映射](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-transform.dtsi)和[物理布局](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-layouts.dtsi)共同定义键位。
