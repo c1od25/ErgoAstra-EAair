@@ -11,21 +11,23 @@
 
 ## Hardware
 
-EAair uses a nice!nano v2 (nRF52840) in each half and in the receiver, which has no display. Both halves support USB, Bluetooth LE and a dedicated 2.4 GHz link.
+EAair uses a nice!nano v2 (nRF52840) in each half and in the 2.4 GHz USB dongle, which has no display. Both halves support USB, Bluetooth LE and a dedicated 2.4 GHz link.
 
 All three boards use the [Nordic ESB backend](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/esb) with the nRF52840 on-chip radio.
+
+The dashed line shows that BLE shares the radio. Only the ESB path carries EAP4 frames to the dongle.
 
 ```mermaid
 flowchart LR
     subgraph half["Each half · nRF52840"]
-        BLE["BLE"] --> Radio["On-chip RADIO"]
+        BLE["BLE"] -.-> Radio["On-chip RADIO"]
         ESB["Nordic ESB"] -->|MPSL timeslots| Radio
     end
-    Radio -->|EAP4 over ESB| RX["Receiver · nRF52840"]
-    RX -->|USB HID| H["Host"]
+    Radio -->|EAP4 over ESB| D["Dongle · nRF52840"]
+    D -->|USB HID| H["Host"]
 ```
 
-**2.4 GHz input path:** Both halves → EAP4 over Nordic ESB → nRF52840 receiver → USB HID.
+**2.4 GHz input path:** Both halves → EAP4 over Nordic ESB → nRF52840 dongle → host via USB HID.
 
 On each half, BLE and ESB share the on-chip radio. [The half configuration](config/half.conf) enables MPSL timeslots for ESB access.
 
@@ -46,9 +48,9 @@ On x86-64 Linux or WSL2, follow [setup](https://github.com/c1od25/ErgoAstra/blob
 ./scripts/build.sh
 ```
 
-Use `--init-key` once per new kit. For subsequent builds, run `./scripts/build.sh` alone. Both halves and the receiver share one key. Keep the key and `build/images-*/{left,right,dongle}.uf2` private.
+Use `--init-key` once per new kit. For subsequent builds, run `./scripts/build.sh` alone. Both halves and the dongle share one key. Keep the key and `build/images-*/{left,right,dongle}.uf2` private.
 
-The build script downloads Nordic ESB and a [pinned revision](scripts/ea3.rev) of the EA3 Studio sources for the receiver.
+The build script downloads Nordic ESB and a [pinned revision](scripts/ea3.rev) of the EA3 Studio sources for the dongle.
 
 Check EAair build pins, roles and ESB settings. Run `./scripts/test.sh` at the repository root without hardware.
 
