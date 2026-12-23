@@ -9,17 +9,21 @@
 
 [Contributor setup](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.md) · [ZMK changes](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · [Shared modules](https://github.com/c1od25/ErgoAstra-Modules)
 
-EAair uses nice!nano v2 for the left half, right half and headless receiver. The halves use the nRF52840 onboard radio.
+## Hardware
 
-**PCB designs and 3D enclosure models:** The editable source files for EAair are not yet public. We will publish the files for each design once it is complete.
+EAair uses a nice!nano v2 (nRF52840) in each half and in the receiver, which has no display. Both halves support USB, Bluetooth LE and a dedicated 2.4 GHz link.
 
-## Source map
+In 2.4 GHz mode, all three devices exchange EAP4 frames over the nRF52840 on-chip radio using the [Nordic ESB backend](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/esb). The receiver combines input from both halves and sends USB HID reports to the host.
+
+PCB design files and 3D enclosure models will be published as each design is finalized.
+
+## Keymap and board configuration
 
 - [Default keymap](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble.keymap), [matrix transform](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-transform.dtsi) and [physical layout](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-layouts.dtsi) define key positions.
-- [Shield overlays](boards/shields/ergoastra_v1_ble) select hardware by role. [Common settings](config/common.conf) and [half settings](config/half.conf) have different scopes.
-- [Indicator module](config/ergoastra-led) handles battery and Bluetooth status. [Radio integration](config/eap4_esb.inc) needs the ESB owner, compatible Nordic components and a local kit header. Those dependencies are not bundled.
+- [Shield overlays](boards/shields/ergoastra_v1_ble) define the hardware connections for each role. All three devices load [common.conf](config/common.conf). Both halves also load [half.conf](config/half.conf).
+- The [indicator module](config/ergoastra-led) displays battery and Bluetooth status. The [radio configuration](config/eap4_esb.inc) integrates EAP4 with Nordic ESB.
 
-## Scope and licensing
+## Firmware build
 
 On x86-64 Linux or WSL2, follow [setup](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.md) for prerequisites. [The manifest](config/west.yml) pins ZMK and shared modules. Run from the repository root:
 
@@ -28,7 +32,13 @@ On x86-64 Linux or WSL2, follow [setup](https://github.com/c1od25/ErgoAstra/blob
 ./scripts/build.sh
 ```
 
-Initialize once per new kit. Reuse its key for all three roles. Keep `build/images-*/{left,right,dongle}.uf2` and the key private. The build fetches Nordic ESB for Nordic ICs and [pinned EA3 Studio sources](scripts/ea3.rev) for the receiver.
+Use `--init-key` once per new kit. For subsequent builds, run `./scripts/build.sh` alone. Both halves and the receiver share one key. Keep the key and `build/images-*/{left,right,dongle}.uf2` private.
+
+The build script downloads Nordic ESB and a [pinned revision](scripts/ea3.rev) of the EA3 Studio sources for the receiver.
+
+## Licensing and attribution
+
+Nordic ESB is restricted to Nordic ICs under the [Nordic license](https://github.com/c1od25/ErgoAstra-Modules/blob/main/modules/esb/patches/NORDIC-LICENSE).
 
 Original work uses [MIT](LICENSE). Retain the [ZMK notice](ZMK-LICENSE) and file headers.
 

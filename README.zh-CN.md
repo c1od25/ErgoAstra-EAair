@@ -9,17 +9,21 @@
 
 [贡献者环境搭建](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.zh-CN.md) · [ZMK 核心改动](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · [共享模块](https://github.com/c1od25/ErgoAstra-Modules/blob/main/README.zh-CN.md)
 
-EAair 左半区、右半区和无屏接收器都使用 nice!nano v2。半区使用 nRF52840 的片上无线电。
+## 硬件配置
 
-**PCB 设计与外壳三维模型：** EAair 的可编辑源文件目前尚未公开。我们将在各项设计完善后分别公开相应的源文件。
+EAair 的左右半区和无屏接收器均采用 nice!nano v2（nRF52840）。左右半区支持 USB、低功耗蓝牙和 2.4 GHz 三种连接模式。
 
-## 源码导读
+在 2.4 GHz 模式下，三端通过 [Nordic ESB 后端](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/esb)使用 nRF52840 片上 RADIO 收发 EAP4 数据帧。接收器汇总两侧输入，通过 USB HID 向主机发送键盘报告。
+
+PCB 设计文件和外壳三维模型将在各自设计定稿后公开。
+
+## 键位布局与板级配置
 
 - [默认键图](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble.keymap)、[矩阵映射](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-transform.dtsi)和[物理布局](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-layouts.dtsi)共同定义键位。
-- [扩展板设备树](boards/shields/ergoastra_v1_ble)按角色选择硬件。[通用设置](config/common.conf)和[半区设置](config/half.conf)作用范围不同。
-- [指示灯模块](config/ergoastra-led)显示电池和蓝牙状态。[无线集成](config/eap4_esb.inc)依赖 ESB 无线控制实现、兼容的 Nordic 组件和本地套件头文件。本仓未附带这些依赖。
+- [设备树覆盖文件](boards/shields/ergoastra_v1_ble)分别定义左右半区和接收器的硬件连接。三端共用 [common.conf](config/common.conf)，两侧半区另加载 [half.conf](config/half.conf)。
+- [指示灯模块](config/ergoastra-led)显示电池和蓝牙状态。[无线配置](config/eap4_esb.inc)负责集成 EAP4 与 Nordic ESB。
 
-## 公开范围与许可
+## 固件构建
 
 在 x86-64 Linux 或 WSL2 上按[环境指南](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.zh-CN.md)准备工具。[清单](config/west.yml)固定了 ZMK 和共享模块版本。在仓库根目录运行：
 
@@ -28,7 +32,13 @@ EAair 左半区、右半区和无屏接收器都使用 nice!nano v2。半区使�
 ./scripts/build.sh
 ```
 
-每套新设备只初始化一次，三端共用同一密钥。请勿公开 `build/images-*/{left,right,dongle}.uf2` 或密钥。构建时会拉取仅用于 Nordic 芯片的 Nordic ESB，并为接收器拉取[固定版本的 EA3 Studio 源码](scripts/ea3.rev)。
+仅在首次为新套件生成密钥时运行 `--init-key`。后续构建直接运行 `./scripts/build.sh`。左右半区和接收器共用同一密钥。请勿公开密钥或 `build/images-*/{left,right,dongle}.uf2`。
+
+构建脚本下载 Nordic ESB，并按[指定版本](scripts/ea3.rev)获取接收器所需的 EA3 Studio 源码。
+
+## 许可与署名
+
+Nordic ESB 仅限用于 Nordic 芯片，详见 [Nordic 许可条款](https://github.com/c1od25/ErgoAstra-Modules/blob/main/modules/esb/patches/NORDIC-LICENSE)。
 
 原创内容采用 [MIT](LICENSE) 许可。请保留 [ZMK 声明](ZMK-LICENSE)与文件头。
 
