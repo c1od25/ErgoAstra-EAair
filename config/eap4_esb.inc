@@ -5,10 +5,6 @@
 #include <mbedtls/platform_util.h>
 #include "eap4_root.h"
 #include "eap4_esb.h"
-#if CONFIG_ERGOASTRA_LAYER_SYNC && CONFIG_ERGOASTRA_EAP4_UNIFIED
-#include "layer_mixed.h"
-BUILD_ASSERT(CONFIG_ESB_PIPE_COUNT >= 7);
-#endif
 
 BUILD_ASSERT(CONFIG_ESB_PIPE_COUNT > AIR_KEY_PIPE(1));
 BUILD_ASSERT(CONFIG_ESB_MAX_PAYLOAD_LENGTH >= EAP4_MAX);
@@ -37,15 +33,6 @@ static int air_ensure(struct eap4_keyboard *k, uint8_t side, uint32_t now) {
 static struct eap4_keyboard sessions[2];
 
 static void air_receive_keys(const struct esb_payload *packet) {
-#if CONFIG_ERGOASTRA_LAYER_SYNC && CONFIG_ERGOASTRA_EAP4_UNIFIED
-    if ((packet->pipe == 5 || packet->pipe == 6) && packet->length == 32) {
-        struct esb_payload reply = {.pipe = packet->pipe, .length = 32};
-        if (!ls_hub_exchange(packet->pipe - 5, packet->data, reply.data, k_uptime_get_32())) {
-            esb_write_payload(&reply);
-        }
-        return;
-    }
-#endif
     uint8_t side = packet->pipe - AIR_KEY_PIPE(0);
     if (side >= ARRAY_SIZE(sessions) || packet->length != EAP4_MAX) {
         return;
@@ -60,9 +47,6 @@ static void air_receive_keys(const struct esb_payload *packet) {
         return;
     }
     if (k->session.phase == EAP4_ESTABLISHED) {
-#if CONFIG_ERGOASTRA_LAYER_SYNC && CONFIG_ERGOASTRA_EAP4_UNIFIED
-        ls_input_seen(side, now);
-#endif
         update.held = k->keys.held;
         air_deliver(&update);
     }
@@ -76,22 +60,6 @@ static void air_receive_keys(const struct esb_payload *packet) {
 }
 #else
 static struct eap4_keyboard sender;
-#if CONFIG_ERGOASTRA_LAYER_SYNC && CONFIG_ERGOASTRA_EAP4_UNIFIED
-int ls_mixed_radio_start(void) { return lab_nrf24_init(); }
-void ls_mixed_radio_stop(void) { rf24_native_esb_deactivate(); }
-int ls_mixed_radio_poll(const uint8_t frame[32], uint8_t ack[32]) {
-    uint8_t pipe = 5 + CONFIG_LAB_RF24_PERIPHERAL_ID;
-    int rc = send_on_pipe(pipe, frame, 32, false);
-    struct esb_payload p;
-    while (initialized && !esb_read_rx_payload(&p)) {
-        if (p.pipe == pipe && p.length == 32) {
-            memcpy(ack, p.data, 32);
-            return 0;
-        }
-    }
-    return rc ? rc : -ENODATA;
-}
-#endif
 
 bool air_connecting(void) {
     return sender.session.phase != EAP4_ESTABLISHED;
