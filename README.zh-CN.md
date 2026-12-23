@@ -15,6 +15,16 @@ EAair 的左右半区和无屏接收器均采用 nice!nano v2（nRF52840）。�
 
 三端均通过[Nordic ESB 后端](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/esb)使用 nRF52840 片上射频。
 
+```mermaid
+flowchart LR
+    subgraph half["每个半区 · nRF52840"]
+        BLE["BLE"] --> Radio["片上 RADIO"]
+        ESB["Nordic ESB"] -->|MPSL 时隙| Radio
+    end
+    Radio -->|ESB 承载 EAP4| RX["接收器 · nRF52840"]
+    RX -->|USB HID| H["主机"]
+```
+
 **2.4 GHz 输入路径：** 左右半区 → Nordic ESB 承载 EAP4 → nRF52840 接收器 → USB HID。
 
 每个半区的 BLE 与 ESB 共用片上射频。[半区配置](config/half.conf)启用 MPSL 时隙，供 ESB 访问射频硬件。

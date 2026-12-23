@@ -15,6 +15,16 @@ EAair uses a nice!nano v2 (nRF52840) in each half and in the receiver, which has
 
 All three boards use the [Nordic ESB backend](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/esb) with the nRF52840 on-chip radio.
 
+```mermaid
+flowchart LR
+    subgraph half["Each half · nRF52840"]
+        BLE["BLE"] --> Radio["On-chip RADIO"]
+        ESB["Nordic ESB"] -->|MPSL timeslots| Radio
+    end
+    Radio -->|EAP4 over ESB| RX["Receiver · nRF52840"]
+    RX -->|USB HID| H["Host"]
+```
+
 **2.4 GHz input path:** Both halves → EAP4 over Nordic ESB → nRF52840 receiver → USB HID.
 
 On each half, BLE and ESB share the on-chip radio. [The half configuration](config/half.conf) enables MPSL timeslots for ESB access.
