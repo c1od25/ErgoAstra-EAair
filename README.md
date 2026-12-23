@@ -7,7 +7,7 @@
 
 > **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
 
-[Contributor setup](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.md) · [ZMK changes](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · [Shared modules](https://github.com/c1od25/ErgoAstra-Modules)
+[Contributor setup](https://github.com/c1od25/ErgoAstra/blob/main/doc/DEVELOPMENT.md) · [ZMK changes](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · [Shared modules](https://github.com/c1od25/ErgoAstra-Modules)
 
 ## Hardware
 
@@ -25,7 +25,7 @@ PCB design files and 3D enclosure models will be published as each design is fin
 
 ## Firmware build
 
-On x86-64 Linux or WSL2, follow [setup](https://github.com/c1od25/ErgoAstra/blob/main/DEVELOPMENT.md) for prerequisites. [The manifest](config/west.yml) pins ZMK and shared modules. Run from the repository root:
+On x86-64 Linux or WSL2, follow [setup](https://github.com/c1od25/ErgoAstra/blob/main/doc/DEVELOPMENT.md) for prerequisites. [The manifest](config/west.yml) pins ZMK and shared modules. Run from the repository root:
 
 ```sh
 ./scripts/build.sh --init-key
@@ -42,4 +42,4 @@ Nordic ESB is restricted to Nordic ICs under the [Nordic license](https://github
 
 Original work uses [MIT](LICENSE). Retain the [ZMK notice](ZMK-LICENSE) and file headers.
 
-[Credits](https://github.com/c1od25/ErgoAstra/blob/main/CREDITS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Credits](https://github.com/c1od25/ErgoAstra/blob/main/doc/CREDITS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
