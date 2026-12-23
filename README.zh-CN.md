@@ -5,10 +5,6 @@
 > [!IMPORTANT]
 > 本项目文档在 AI 模型的辅助下编写，尚未完成人工修改与校对。内容可能存在错误或遗漏，请仔细甄别，并在操作前核实关键信息。后续将逐步完成人工修改与校对。
 
-检查 EAair 构建版本、角色与 ESB 配置。在仓库根目录运行 `./scripts/test.sh`，无需硬件。
-
-[主机测试](https://github.com/c1od25/ErgoAstra/blob/main/doc/TESTING.zh-CN.md) · [架构与依赖](https://github.com/c1od25/ErgoAstra/blob/main/doc/ARCHITECTURE.zh-CN.md) · [AI 辅助开发](https://github.com/c1od25/ErgoAstra/blob/main/doc/AI_DEVELOPMENT.zh-CN.md)
-
 > **射频性能：尚未验证射频性能是否符合预期。** 暂不对通信距离、时延、吞吐量或可靠性作出承诺。
 
 [贡献者环境搭建](https://github.com/c1od25/ErgoAstra/blob/main/doc/DEVELOPMENT.zh-CN.md) · [ZMK 核心改动](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · [共享模块](https://github.com/c1od25/ErgoAstra-Modules/blob/main/README.zh-CN.md)
@@ -17,7 +13,11 @@
 
 EAair 的左右半区和无屏接收器均采用 nice!nano v2（nRF52840）。左右半区支持 USB、低功耗蓝牙和 2.4 GHz 三种连接模式。
 
-在 2.4 GHz 模式下，三端通过 [Nordic ESB 后端](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/esb)使用 nRF52840 片上 RADIO 收发 EAP4 数据帧。接收器汇总两侧输入，通过 USB HID 向主机发送键盘报告。
+三端均通过[Nordic ESB 后端](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/esb)使用 nRF52840 片上射频。
+
+**2.4 GHz 输入路径：** 左右半区 → Nordic ESB 承载 EAP4 → nRF52840 接收器 → USB HID。
+
+每个半区的 BLE 与 ESB 共用片上射频。[半区配置](config/half.conf)启用 MPSL 时隙，供 ESB 访问射频硬件。
 
 PCB 设计文件和外壳三维模型将在各自设计定稿后公开。
 
@@ -39,6 +39,8 @@ PCB 设计文件和外壳三维模型将在各自设计定稿后公开。
 仅在首次为新套件生成密钥时运行 `--init-key`。后续构建直接运行 `./scripts/build.sh`。左右半区和接收器共用同一密钥。请勿公开密钥或 `build/images-*/{left,right,dongle}.uf2`。
 
 构建脚本下载 Nordic ESB，并按[指定版本](scripts/ea3.rev)获取接收器所需的 EA3 Studio 源码。
+
+检查 EAair 构建版本、角色与 ESB 配置。在仓库根目录运行 `./scripts/test.sh`，无需硬件。
 
 ## 许可与署名
 
