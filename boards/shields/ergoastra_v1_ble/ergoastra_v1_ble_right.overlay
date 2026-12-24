@@ -45,7 +45,7 @@
         led = <&battery_led>;
     };
 
-    EXT_POWER: EXT_POWER {
+    EXT_POWER {
         compatible = "zmk,ext-power-generic";
         status = "okay";
         init-delay-ms = <50>;
