@@ -35,8 +35,8 @@ PCB 设计文件和外壳三维模型将在各自设计定稿后公开。
 
 ## 键位布局与板级配置
 
-- [默认键图](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble.keymap)、[矩阵映射](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-transform.dtsi)和[物理布局](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-layouts.dtsi)共同定义键位。
-- [设备树覆盖文件](boards/shields/ergoastra_v1_ble)分别定义左右半区和接收器的硬件连接。三端共用 [common.conf](config/common.conf)，两侧半区另加载 [half.conf](config/half.conf)。
+- [默认键图](boards/shields/ergoastra_eaair/ergoastra_eaair.keymap)、[矩阵映射](boards/shields/ergoastra_eaair/ergoastra_eaair_transform.dtsi)和[物理布局](boards/shields/ergoastra_eaair/ergoastra_eaair_layout.dtsi)共同定义键位。
+- [设备树覆盖文件](boards/shields/ergoastra_eaair)分别定义左右半区和接收器的硬件连接。三端共用 [common.conf](config/common.conf)，两侧半区另加载 [half.conf](config/half.conf)。
 - [指示灯模块](config/ergoastra-led)显示电池和蓝牙状态。[无线配置](config/eap4_esb.inc)负责集成 EAP4 与 Nordic ESB。
 
 ## 固件构建

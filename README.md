@@ -35,8 +35,8 @@ PCB design files and 3D enclosure models will be published as each design is fin
 
 ## Keymap and board configuration
 
-- [Default keymap](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble.keymap), [matrix transform](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-transform.dtsi) and [physical layout](boards/shields/ergoastra_v1_ble/ergoastra_v1_ble-layouts.dtsi) define key positions.
-- [Shield overlays](boards/shields/ergoastra_v1_ble) define the hardware connections for each role. All three devices load [common.conf](config/common.conf). Both halves also load [half.conf](config/half.conf).
+- [Default keymap](boards/shields/ergoastra_eaair/ergoastra_eaair.keymap), [matrix transform](boards/shields/ergoastra_eaair/ergoastra_eaair_transform.dtsi) and [physical layout](boards/shields/ergoastra_eaair/ergoastra_eaair_layout.dtsi) define key positions.
+- [Shield overlays](boards/shields/ergoastra_eaair) define the hardware connections for each role. All three devices load [common.conf](config/common.conf). Both halves also load [half.conf](config/half.conf).
 - The [indicator module](config/ergoastra-led) displays battery and Bluetooth status. The [radio configuration](config/eap4_esb.inc) integrates EAP4 with Nordic ESB.
 
 ## Firmware build

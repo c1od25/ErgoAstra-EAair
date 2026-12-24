@@ -7,5 +7,5 @@
  */
 
 #include <dt-bindings/zmk/matrix_transform.h>
-#include "ergoastra_v1_ble-transform.dtsi"
-#include "ergoastra_v1_ble-layouts.dtsi"
+#include "ergoastra_eaair_transform.dtsi"
+#include "ergoastra_eaair_layout.dtsi"

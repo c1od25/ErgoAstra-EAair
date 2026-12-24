@@ -4,8 +4,8 @@
  * Complete independent devicetree for the left peripheral.
  */
 
-#include "ergoastra_v1_ble.dtsi"
-#include "half.dtsi"
+#include "ergoastra_eaair.dtsi"
+#include "ergoastra_eaair_half.dtsi"
 #include <dt-bindings/zmk/ext_power.h>
 
 / {

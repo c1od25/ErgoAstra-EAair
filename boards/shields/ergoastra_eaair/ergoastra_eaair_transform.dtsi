@@ -2,8 +2,8 @@
  * ErgoAstra v1 BLE - Shared Matrix Transform (16 columns × 5 rows)
  *
  * Included by:
- *   - ergoastra_v1_ble.dtsi         (for left/right peripheral overlays)
- *   - ergoastra_v1_ble_dongle.overlay (for dongle central)
+ *   - ergoastra_eaair.dtsi         (for left/right peripheral overlays)
+ *   - ergoastra_eaair_dongle.overlay (for dongle central)
  *
  * Single source of truth for the combined key matrix mapping.
  */

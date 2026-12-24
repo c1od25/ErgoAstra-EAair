@@ -20,7 +20,7 @@ for project in ("zmk", "ErgoAstra-Modules"):
 if 'scripts/build.py" eaair "$@"' not in Path("scripts/build.sh").read_text():
     raise SystemExit("Wrong build target: expected eaair")
 
-prefix = "boards/shields/ergoastra_v1_ble/ergoastra_v1_ble"
+prefix = "boards/shields/ergoastra_eaair/ergoastra_eaair"
 require(prefix + "_left.conf", "LAB_RF24_PRESET_LEFT", "ZMK_TRIMODE_HOST_HALF")
 require(prefix + "_right.conf", "LAB_RF24_PRESET_RIGHT")
 require(prefix + "_dongle.conf", "LAB_RF24_PRESET_DONGLE", "ZMK_SPLIT_ROLE_CENTRAL")
